@@ -1,0 +1,633 @@
+{
+  "temperatures": {
+    "cnn": 1.3896930355003372,
+    "mcd": 1.3119819073758057,
+    "ensemble": 1.2988534442823547
+  },
+  "metriques_test": [
+    {
+      "methode": "cnn",
+      "temperature_scaling": "avant",
+      "exactitude": 0.856475830078125,
+      "auc": 0.9409136627047118,
+      "brier": 0.11081239910931534,
+      "nll": 0.39873337745666504,
+      "ece": 0.06647697286098261
+    },
+    {
+      "methode": "cnn",
+      "temperature_scaling": "après",
+      "exactitude": 0.856475830078125,
+      "auc": 0.9409136645673571,
+      "brier": 0.10642816427266011,
+      "nll": 0.3525756895542145,
+      "ece": 0.03197241110683535
+    },
+    {
+      "methode": "mcd",
+      "temperature_scaling": "avant",
+      "exactitude": 0.843231201171875,
+      "auc": 0.914433977779988,
+      "brier": 0.12242119804692786,
+      "nll": 0.44291383028030396,
+      "ece": 0.06404094541539962
+    },
+    {
+      "methode": "mcd",
+      "temperature_scaling": "après",
+      "exactitude": 0.843231201171875,
+      "auc": 0.9144037731207345,
+      "brier": 0.11923175855045057,
+      "nll": 0.40055328607559204,
+      "ece": 0.03836274050991052
+    },
+    {
+      "methode": "ensemble",
+      "temperature_scaling": "avant",
+      "exactitude": 0.8651123046875,
+      "auc": 0.9526522818206319,
+      "brier": 0.10033852124873269,
+      "nll": 0.33235520124435425,
+      "ece": 0.04321085374795072
+    },
+    {
+      "methode": "ensemble",
+      "temperature_scaling": "après",
+      "exactitude": 0.865234375,
+      "auc": 0.9525294533891351,
+      "brier": 0.09817274366161727,
+      "nll": 0.3162727952003479,
+      "ece": 0.019833469683362644
+    }
+  ],
+  "incertitude_test": {
+    "cnn": {
+      "entropie_moy_correct": 0.2422361671924591,
+      "entropie_moy_erreur": 0.4684056043624878,
+      "info_mutuelle_moy": 0.0,
+      "auroc_detection_erreurs_entropie": 0.7857284199346016,
+      "auroc_detection_erreurs_info_mutuelle": null,
+      "conforme_test": {
+        "couverture": 0.868438720703125,
+        "taille_moyenne": 1.023681640625,
+        "part_ambigus": 0.023681640625
+      },
+      "seuil_conforme_q": 0.5421597957611084,
+      "conforme_calib_moitie": {
+        "couverture": 0.9038203344318321,
+        "taille_moyenne": 1.024044916392042,
+        "part_ambigus": 0.02404491639204199
+      },
+      "exactitude_calib": 0.8894110466890448
+    },
+    "mcd": {
+      "entropie_moy_correct": 0.25401777029037476,
+      "entropie_moy_erreur": 0.4576697051525116,
+      "info_mutuelle_moy": 0.00570468045771122,
+      "auroc_detection_erreurs_entropie": 0.7505437791104039,
+      "auroc_detection_erreurs_info_mutuelle": 0.6563210132767865,
+      "conforme_test": {
+        "couverture": 0.85882568359375,
+        "taille_moyenne": 1.033538818359375,
+        "part_ambigus": 0.033538818359375
+      },
+      "seuil_conforme_q": 0.5531301498413086,
+      "conforme_calib_moitie": {
+        "couverture": 0.9051629439765654,
+        "taille_moyenne": 1.038935676797266,
+        "part_ambigus": 0.03893567679726596
+      },
+      "exactitude_calib": 0.8820872749465974
+    },
+    "ensemble": {
+      "entropie_moy_correct": 0.24767935276031494,
+      "entropie_moy_erreur": 0.5035465359687805,
+      "info_mutuelle_moy": 0.020564591512084007,
+      "auroc_detection_erreurs_entropie": 0.8193130585514505,
+      "auroc_detection_erreurs_info_mutuelle": 0.7704323187587921,
+      "conforme_test": {
+        "couverture": 0.870819091796875,
+        "taille_moyenne": 1.01190185546875,
+        "part_ambigus": 0.01190185546875
+      },
+      "seuil_conforme_q": 0.5206078290939331,
+      "conforme_calib_moitie": {
+        "couverture": 0.9025997803002563,
+        "taille_moyenne": 1.0128158183815452,
+        "part_ambigus": 0.012815818381545222
+      },
+      "exactitude_calib": 0.8950259383582545
+    }
+  },
+  "couts": {
+    "cnn": {
+      "entrainements": 1,
+      "passes_inference": 1,
+      "duree_entrainement_min": 20.402872138334594,
+      "inference_ms_par_image": 0.5076573760973702,
+      "vram_max_mo": 2687.49560546875,
+      "epoques": 6
+    },
+    "mcd": {
+      "entrainements": 1,
+      "passes_inference": 30,
+      "duree_entrainement_min": 20.395128614998733,
+      "inference_ms_par_image": 0.5500955139154939,
+      "vram_max_mo": 2687.49560546875,
+      "epoques": 6
+    },
+    "ensemble": {
+      "entrainements": 3,
+      "passes_inference": 3,
+      "duree_entrainement_min": 60.82776327499887,
+      "inference_ms_par_image": 1.524241156005246,
+      "vram_max_mo": 2687.49560546875,
+      "epoques": [
+        6,
+        6,
+        6
+      ]
+    }
+  },
+  "decalage": {
+    "flou": {
+      "cnn": [
+        {
+          "exactitude": 0.8582,
+          "auc": 0.9414809133282198,
+          "brier": 0.10584464552974945,
+          "nll": 0.3502906262874603,
+          "ece": 0.032720560121536256,
+          "intensite": 0,
+          "couverture": 0.87,
+          "taille_moyenne": 1.0219,
+          "part_ambigus": 0.0219,
+          "entropie_moy": 0.27392828464508057
+        },
+        {
+          "exactitude": 0.7032,
+          "auc": 0.8418162563463072,
+          "brier": 0.21126889636423526,
+          "nll": 0.6899188160896301,
+          "ece": 0.12187911323308943,
+          "intensite": 1.0,
+          "couverture": 0.7275,
+          "taille_moyenne": 1.0491,
+          "part_ambigus": 0.0491,
+          "entropie_moy": 0.3710997700691223
+        },
+        {
+          "exactitude": 0.5084,
+          "auc": 0.6500453704083337,
+          "brier": 0.39596988107591186,
+          "nll": 1.4684017896652222,
+          "ece": 0.38616997923851015,
+          "intensite": 2.0,
+          "couverture": 0.5226,
+          "taille_moyenne": 1.0256,
+          "part_ambigus": 0.0256,
+          "entropie_moy": 0.25467923283576965
+        },
+        {
+          "exactitude": 0.4993,
+          "auc": 0.5663509571586144,
+          "brier": 0.42648534536463756,
+          "nll": 1.7884316444396973,
+          "ece": 0.4132870655715466,
+          "intensite": 3.0,
+          "couverture": 0.5088,
+          "taille_moyenne": 1.0201,
+          "part_ambigus": 0.0201,
+          "entropie_moy": 0.21628090739250183
+        }
+      ],
+      "mcd": [
+        {
+          "exactitude": 0.8442,
+          "auc": 0.914865233787104,
+          "brier": 0.11852701802603846,
+          "nll": 0.39841556549072266,
+          "ece": 0.03913331854343414,
+          "intensite": 0,
+          "couverture": 0.8594,
+          "taille_moyenne": 1.0318,
+          "part_ambigus": 0.0318,
+          "entropie_moy": 0.28654080629348755
+        },
+        {
+          "exactitude": 0.7192,
+          "auc": 0.8027066243596193,
+          "brier": 0.20800457231147174,
+          "nll": 0.6818282604217529,
+          "ece": 0.12363366279006005,
+          "intensite": 1.0,
+          "couverture": 0.7408,
+          "taille_moyenne": 1.0449,
+          "part_ambigus": 0.0449,
+          "entropie_moy": 0.3505672216415405
+        },
+        {
+          "exactitude": 0.5971,
+          "auc": 0.6986716480448324,
+          "brier": 0.28403574611619603,
+          "nll": 0.9400210976600647,
+          "ece": 0.2082666874706745,
+          "intensite": 2.0,
+          "couverture": 0.6434,
+          "taille_moyenne": 1.0904,
+          "part_ambigus": 0.0904,
+          "entropie_moy": 0.39202767610549927
+        },
+        {
+          "exactitude": 0.5294,
+          "auc": 0.6255728301554714,
+          "brier": 0.34484778593205395,
+          "nll": 1.188086986541748,
+          "ece": 0.3007766553759575,
+          "intensite": 3.0,
+          "couverture": 0.5621,
+          "taille_moyenne": 1.0655,
+          "part_ambigus": 0.0655,
+          "entropie_moy": 0.3567962050437927
+        }
+      ],
+      "ensemble": [
+        {
+          "exactitude": 0.8671,
+          "auc": 0.9526180535624821,
+          "brier": 0.09765198383771556,
+          "nll": 0.31586799025535583,
+          "ece": 0.019164858692884437,
+          "intensite": 0,
+          "couverture": 0.8725,
+          "taille_moyenne": 1.0112,
+          "part_ambigus": 0.0112,
+          "entropie_moy": 0.2809107303619385
+        },
+        {
+          "exactitude": 0.7155,
+          "auc": 0.8704400739606656,
+          "brier": 0.20277708784084675,
+          "nll": 0.6469512581825256,
+          "ece": 0.1155706646859646,
+          "intensite": 1.0,
+          "couverture": 0.7282,
+          "taille_moyenne": 1.0263,
+          "part_ambigus": 0.0263,
+          "entropie_moy": 0.36204561591148376
+        },
+        {
+          "exactitude": 0.5363,
+          "auc": 0.738679048111433,
+          "brier": 0.30743508259311664,
+          "nll": 0.9173281192779541,
+          "ece": 0.27804484572410587,
+          "intensite": 2.0,
+          "couverture": 0.5508,
+          "taille_moyenne": 1.0276,
+          "part_ambigus": 0.0276,
+          "entropie_moy": 0.3935436010360718
+        },
+        {
+          "exactitude": 0.5093,
+          "auc": 0.6907376766390898,
+          "brier": 0.32560871215191517,
+          "nll": 0.960684597492218,
+          "ece": 0.30495276464223864,
+          "intensite": 3.0,
+          "couverture": 0.5216,
+          "taille_moyenne": 1.024,
+          "part_ambigus": 0.024,
+          "entropie_moy": 0.40069353580474854
+        }
+      ]
+    },
+    "bruit": {
+      "cnn": [
+        {
+          "exactitude": 0.8582,
+          "auc": 0.9414809133282198,
+          "brier": 0.10584464552974945,
+          "nll": 0.3502906262874603,
+          "ece": 0.032720560121536256,
+          "intensite": 0,
+          "couverture": 0.87,
+          "taille_moyenne": 1.0219,
+          "part_ambigus": 0.0219,
+          "entropie_moy": 0.27392828464508057
+        },
+        {
+          "exactitude": 0.7749,
+          "auc": 0.9281293931645385,
+          "brier": 0.1657995043690994,
+          "nll": 0.5316088795661926,
+          "ece": 0.10430350465178488,
+          "intensite": 0.05,
+          "couverture": 0.7882,
+          "taille_moyenne": 1.028,
+          "part_ambigus": 0.028,
+          "entropie_moy": 0.2907803952693939
+        },
+        {
+          "exactitude": 0.554,
+          "auc": 0.7787365886292976,
+          "brier": 0.36110696837378004,
+          "nll": 1.2792901992797852,
+          "ece": 0.35922862017154694,
+          "intensite": 0.1,
+          "couverture": 0.5623,
+          "taille_moyenne": 1.016,
+          "part_ambigus": 0.016,
+          "entropie_moy": 0.22725464403629303
+        },
+        {
+          "exactitude": 0.5015,
+          "auc": 0.5891321221890997,
+          "brier": 0.4609373604190525,
+          "nll": 1.8860374689102173,
+          "ece": 0.4632779457271099,
+          "intensite": 0.2,
+          "couverture": 0.5016,
+          "taille_moyenne": 1.0001,
+          "part_ambigus": 0.0001,
+          "entropie_moy": 0.1326177418231964
+        }
+      ],
+      "mcd": [
+        {
+          "exactitude": 0.8442,
+          "auc": 0.914865233787104,
+          "brier": 0.11852701802603846,
+          "nll": 0.39841556549072266,
+          "ece": 0.03913331854343414,
+          "intensite": 0,
+          "couverture": 0.8594,
+          "taille_moyenne": 1.0318,
+          "part_ambigus": 0.0318,
+          "entropie_moy": 0.28654080629348755
+        },
+        {
+          "exactitude": 0.7941,
+          "auc": 0.9121994497950482,
+          "brier": 0.15528615055676473,
+          "nll": 0.5243071913719177,
+          "ece": 0.08103179271817208,
+          "intensite": 0.05,
+          "couverture": 0.8125,
+          "taille_moyenne": 1.0373,
+          "part_ambigus": 0.0373,
+          "entropie_moy": 0.2936553657054901
+        },
+        {
+          "exactitude": 0.5466,
+          "auc": 0.7736503628532657,
+          "brier": 0.3732499436572163,
+          "nll": 1.3724820613861084,
+          "ece": 0.3734268747985363,
+          "intensite": 0.1,
+          "couverture": 0.5578,
+          "taille_moyenne": 1.0204,
+          "part_ambigus": 0.0204,
+          "entropie_moy": 0.20932281017303467
+        },
+        {
+          "exactitude": 0.5015,
+          "auc": 0.5652754874793873,
+          "brier": 0.46853899085476325,
+          "nll": 1.8662301301956177,
+          "ece": 0.4675006861627101,
+          "intensite": 0.2,
+          "couverture": 0.5015,
+          "taille_moyenne": 1.0,
+          "part_ambigus": 0.0,
+          "entropie_moy": 0.1283607929944992
+        }
+      ],
+      "ensemble": [
+        {
+          "exactitude": 0.8671,
+          "auc": 0.9526180535624821,
+          "brier": 0.09765198383771556,
+          "nll": 0.31586799025535583,
+          "ece": 0.019164858692884437,
+          "intensite": 0,
+          "couverture": 0.8725,
+          "taille_moyenne": 1.0112,
+          "part_ambigus": 0.0112,
+          "entropie_moy": 0.2809107303619385
+        },
+        {
+          "exactitude": 0.7745,
+          "auc": 0.9486754180787628,
+          "brier": 0.1592723241750284,
+          "nll": 0.4918173849582672,
+          "ece": 0.10058095390796665,
+          "intensite": 0.05,
+          "couverture": 0.7831,
+          "taille_moyenne": 1.0186,
+          "part_ambigus": 0.0186,
+          "entropie_moy": 0.2955775260925293
+        },
+        {
+          "exactitude": 0.5441,
+          "auc": 0.8285537769839928,
+          "brier": 0.3671760252560788,
+          "nll": 1.253549575805664,
+          "ece": 0.37212111848592755,
+          "intensite": 0.1,
+          "couverture": 0.548,
+          "taille_moyenne": 1.0082,
+          "part_ambigus": 0.0082,
+          "entropie_moy": 0.222818061709404
+        },
+        {
+          "exactitude": 0.5015,
+          "auc": 0.6142767684909164,
+          "brier": 0.45691828852426397,
+          "nll": 1.6604915857315063,
+          "ece": 0.45982432574629784,
+          "intensite": 0.2,
+          "couverture": 0.5015,
+          "taille_moyenne": 1.0,
+          "part_ambigus": 0.0,
+          "entropie_moy": 0.15654045343399048
+        }
+      ]
+    },
+    "coloration": {
+      "cnn": [
+        {
+          "exactitude": 0.8582,
+          "auc": 0.9414809133282198,
+          "brier": 0.10584464552974945,
+          "nll": 0.3502906262874603,
+          "ece": 0.032720560121536256,
+          "intensite": 0,
+          "couverture": 0.87,
+          "taille_moyenne": 1.0219,
+          "part_ambigus": 0.0219,
+          "entropie_moy": 0.27392828464508057
+        },
+        {
+          "exactitude": 0.8286,
+          "auc": 0.924223618012562,
+          "brier": 0.127406040845791,
+          "nll": 0.4284452199935913,
+          "ece": 0.0519905115008354,
+          "intensite": 0.15,
+          "couverture": 0.8432,
+          "taille_moyenne": 1.0273,
+          "part_ambigus": 0.0273,
+          "entropie_moy": 0.28857553005218506
+        },
+        {
+          "exactitude": 0.7431,
+          "auc": 0.8762969266723399,
+          "brier": 0.19628006978380985,
+          "nll": 0.6717131733894348,
+          "ece": 0.1368451828122139,
+          "intensite": 0.3,
+          "couverture": 0.7575,
+          "taille_moyenne": 1.0278,
+          "part_ambigus": 0.0278,
+          "entropie_moy": 0.288393497467041
+        },
+        {
+          "exactitude": 0.5961,
+          "auc": 0.7461073949665548,
+          "brier": 0.33765254800179445,
+          "nll": 1.312223196029663,
+          "ece": 0.3152509573340416,
+          "intensite": 0.5,
+          "couverture": 0.6053,
+          "taille_moyenne": 1.0194,
+          "part_ambigus": 0.0194,
+          "entropie_moy": 0.22640839219093323
+        }
+      ],
+      "mcd": [
+        {
+          "exactitude": 0.8442,
+          "auc": 0.914865233787104,
+          "brier": 0.11852701802603846,
+          "nll": 0.39841556549072266,
+          "ece": 0.03913331854343414,
+          "intensite": 0,
+          "couverture": 0.8594,
+          "taille_moyenne": 1.0318,
+          "part_ambigus": 0.0318,
+          "entropie_moy": 0.28654080629348755
+        },
+        {
+          "exactitude": 0.8198,
+          "auc": 0.8974655371898346,
+          "brier": 0.13409453894779763,
+          "nll": 0.45260855555534363,
+          "ece": 0.05111701123714445,
+          "intensite": 0.15,
+          "couverture": 0.8371,
+          "taille_moyenne": 1.0383,
+          "part_ambigus": 0.0383,
+          "entropie_moy": 0.3025502562522888
+        },
+        {
+          "exactitude": 0.7698,
+          "auc": 0.8696962872665853,
+          "brier": 0.17645153434663569,
+          "nll": 0.6039513945579529,
+          "ece": 0.10248851657509803,
+          "intensite": 0.3,
+          "couverture": 0.788,
+          "taille_moyenne": 1.0408,
+          "part_ambigus": 0.0408,
+          "entropie_moy": 0.30101296305656433
+        },
+        {
+          "exactitude": 0.649,
+          "auc": 0.7906832361491254,
+          "brier": 0.28155920907066073,
+          "nll": 1.0274558067321777,
+          "ece": 0.23852132391929623,
+          "intensite": 0.5,
+          "couverture": 0.666,
+          "taille_moyenne": 1.0336,
+          "part_ambigus": 0.0336,
+          "entropie_moy": 0.26642557978630066
+        }
+      ],
+      "ensemble": [
+        {
+          "exactitude": 0.8671,
+          "auc": 0.9526180535624821,
+          "brier": 0.09765198383771556,
+          "nll": 0.31586799025535583,
+          "ece": 0.019164858692884437,
+          "intensite": 0,
+          "couverture": 0.8725,
+          "taille_moyenne": 1.0112,
+          "part_ambigus": 0.0112,
+          "entropie_moy": 0.2809107303619385
+        },
+        {
+          "exactitude": 0.8412,
+          "auc": 0.9372612753514782,
+          "brier": 0.11742654584156204,
+          "nll": 0.3795109987258911,
+          "ece": 0.03522061030864716,
+          "intensite": 0.15,
+          "couverture": 0.8482,
+          "taille_moyenne": 1.0147,
+          "part_ambigus": 0.0147,
+          "entropie_moy": 0.30082470178604126
+        },
+        {
+          "exactitude": 0.7583,
+          "auc": 0.9049205042845385,
+          "brier": 0.17369837971224747,
+          "nll": 0.5521827936172485,
+          "ece": 0.10847403107881545,
+          "intensite": 0.3,
+          "couverture": 0.7663,
+          "taille_moyenne": 1.0167,
+          "part_ambigus": 0.0167,
+          "entropie_moy": 0.30885663628578186
+        },
+        {
+          "exactitude": 0.6174,
+          "auc": 0.8308595377358396,
+          "brier": 0.2883404822879068,
+          "nll": 0.946046769618988,
+          "ece": 0.26233854181170463,
+          "intensite": 0.5,
+          "couverture": 0.6239,
+          "taille_moyenne": 1.0109,
+          "part_ambigus": 0.0109,
+          "entropie_moy": 0.2849663197994232
+        }
+      ]
+    }
+  },
+  "ood": {
+    "cnn": {
+      "auroc_entropie": 0.101799465,
+      "auroc_info_mutuelle": null,
+      "entropie_moy_pcam": 0.27392828464508057,
+      "entropie_moy_cifar": 0.04028455168008804,
+      "part_cifar_predit_tumeur": 0.0001
+    },
+    "mcd": {
+      "auroc_entropie": 0.293881685,
+      "auroc_info_mutuelle": 0.349290695,
+      "entropie_moy_pcam": 0.28654080629348755,
+      "entropie_moy_cifar": 0.12180102616548538,
+      "part_cifar_predit_tumeur": 0.0041
+    },
+    "ensemble": {
+      "auroc_entropie": 0.46950927,
+      "auroc_info_mutuelle": 0.68963658,
+      "entropie_moy_pcam": 0.2809107303619385,
+      "entropie_moy_cifar": 0.25965794920921326,
+      "part_cifar_predit_tumeur": 0.0001
+    }
+  }
+}

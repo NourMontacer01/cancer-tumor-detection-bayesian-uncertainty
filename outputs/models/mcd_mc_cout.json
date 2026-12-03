@@ -1,0 +1,8 @@
+{
+  "T": 30,
+  "temps_inference_val_s": 9.409861700143665,
+  "temps_inference_calib_s": 9.026103199925274,
+  "temps_inference_test_s": 18.025529799982905,
+  "temps_inference_par_image_ms": 0.5500955139154939,
+  "vram_max_inference_mo": 2382.77490234375
+}

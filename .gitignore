@@ -1,0 +1,24 @@
+# Données brutes et cache (≈ 14 Go) : recréées par src/telecharger_pcam.py et src/data.py
+data/pcam/
+data/cache/
+data/cifar10/
+
+# Journaux d'exécution (chemins propres à la machine)
+outputs/journaux/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Environnement virtuel (s'il était créé dans le projet)
+.venv/
+venv/
+
+# Système
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Documents personnels (préparation de l'oral, notes) : jamais publiés
+_prive/
